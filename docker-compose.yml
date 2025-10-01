@@ -1,0 +1,49 @@
+# Docker Compose - OPTIONAL (Not required for SQLite setup)
+#
+# The backend now uses SQLite by default (no Docker needed!)
+# 
+# Only use this if you want PostgreSQL instead:
+# 1. Uncomment the services below
+# 2. Change DATABASE_URL in backend/.env to:
+#    DATABASE_URL=postgresql://postgres:password@localhost:5432/cyberguard_db
+# 3. Run: docker-compose up -d
+
+version: '3.8'
+
+# services:
+#   # PostgreSQL Database (Optional - only if you don't want SQLite)
+#   postgres:
+#     image: postgres:16-alpine
+#     container_name: cyberguard-postgres
+#     environment:
+#       POSTGRES_USER: postgres
+#       POSTGRES_PASSWORD: password
+#       POSTGRES_DB: cyberguard_db
+#     ports:
+#       - "5432:5432"
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+#     healthcheck:
+#       test: ["CMD-SHELL", "pg_isready -U postgres"]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 5
+#
+#   # Redis Cache (Optional - for advanced caching)
+#   redis:
+#     image: redis:7-alpine
+#     container_name: cyberguard-redis
+#     ports:
+#       - "6379:6379"
+#     volumes:
+#       - redis_data:/data
+#     healthcheck:
+#       test: ["CMD", "redis-cli", "ping"]
+#       interval: 10s
+#       timeout: 3s
+#       retries: 5
+#
+# volumes:
+#   postgres_data:
+#   redis_data:
+
